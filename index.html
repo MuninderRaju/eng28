@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET English Paper-1 - Part 8</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8eaf6; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #1a237e, #3f51b5); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #c5cae9; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #9fa8da; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #1a237e; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e8eaf6; border-color: #1a237e; }
+        #submit-btn { width: 100%; padding: 15px; background: #1a237e; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #1a237e; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #e8eaf6; border-radius: 5px; font-size: 0.95rem; color: #1a237e; border: 1px dashed #3f51b5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #1a237e; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET English Paper-1: Part 8</h1>
+        <p>Vocabulary: Synonyms, Antonyms & Phrasal Verbs</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #1a237e; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Vocabulary Mastery Report</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. What is the 'Synonym' of the word 'Brief'?", options: ["Long", "Short", "Limited", "Small"], correct: 1, exp: "Brief means lasting for a short time. | Brief అంటే సంక్షిప్తమైన లేదా కొద్ది సమయం." },
+        { q: "2. Choose the 'Antonym' of 'Ancient':", options: ["Old", "Modern", "Antique", "Past"], correct: 1, exp: "Ancient means very old; Modern means belonging to the present. | Ancient అంటే పురాతన, Modern అంటే ఆధునిక." },
+        { q: "3. Choose the correct phrasal verb: 'The meeting was ____ due to rain.'", options: ["put off", "put on", "call off", "look for"], correct: 0, exp: "'Put off' means to postpone. | Put off అంటే వాయిదా వేయడం." },
+        { q: "4. Identify the 'Homophone' for 'Steel' (metal):", options: ["Stall", "Steal", "Stole", "Style"], correct: 1, exp: "Homophones have same sound but different meaning. Steal (దొంగిలించడం) sounds like Steel. | ఒకే శబ్దం ఉండి వేర్వేరు అర్థాలు ఇచ్చేవి హోమోఫోన్స్." },
+        { q: "5. Synonym of 'Vibrant' is:", options: ["Dull", "Energetic", "Lazy", "Silent"], correct: 1, exp: "Vibrant means full of energy and life. | Vibrant అంటే ఉత్సాహభరితమైన." },
+        { q: "6. Antonym of 'Giant' is:", options: ["Huge", "Dwarf", "Big", "Strong"], correct: 1, exp: "Giant means very large; Dwarf means very small. | Giant అంటే రాక్షసాకారం/పెద్దది, Dwarf అంటే మరుగుజ్జు." },
+        { q: "7. Phrasal verb: 'Please ____ your shoes before entering.'", options: ["take off", "take in", "take out", "take after"], correct: 0, exp: "'Take off' means to remove something. | Take off అంటే తీసివేయడం (బట్టలు/బూట్లు)." },
+        { q: "8. Homophone for 'Knew':", options: ["New", "Now", "Know", "No"], correct: 0, exp: "Knew (V2 of know) sounds like New (కొత్త). | Knew మరియు New ఒకే శబ్దాన్ని కలిగి ఉంటాయి." },
+        { q: "9. Synonym of 'Courage' is:", options: ["Fear", "Bravery", "Weakness", "Laziness"], correct: 1, exp: "Courage and Bravery both mean the ability to do something dangerous without fear. | ధైర్యం మరియు శౌర్యం." },
+        { q: "10. Antonym of 'Entrance' is:", options: ["Entry", "Exit", "Gate", "Door"], correct: 1, exp: "Entrance is a way in; Exit is a way out. | Entrance అంటే ప్రవేశం, Exit అంటే నిష్క్రమణ." },
+        { q: "11. Phrasal verb: 'He ____ his father.' (looks like)", options: ["takes after", "takes off", "takes on", "takes up"], correct: 0, exp: "'Takes after' means to resemble a parent/relative. | ఒకరి పోలికలతో ఉండటం." },
+        { q: "12. Homophone for 'Right' (correct):", options: ["Write", "Rote", "Route", "Ritual"], correct: 0, exp: "Right and Write sound the same. | Right (సరైన) మరియు Write (వ్రాయడం) ఒకేలా పలుకుతాము." },
+        { q: "13. Synonym of 'Fragile' is:", options: ["Strong", "Delicate", "Hard", "Tough"], correct: 1, exp: "Fragile means easily broken or damaged. | Fragile అంటే సులభంగా విరిగిపోయేది/సున్నితమైన." },
+        { q: "14. Antonym of 'Flexible' is:", options: ["Rigid", "Soft", "Elastic", "Bending"], correct: 0, exp: "Flexible means easy to bend; Rigid means stiff and fixed. | Flexible అంటే వంగే గుణం, Rigid అంటే కఠినమైన." },
+        { q: "15. Phrasal verb: 'Don't ____. You will win one day.'", options: ["give in", "give up", "give out", "give away"], correct: 1, exp: "'Give up' means to stop trying or surrender. | Give up అంటే ప్రయత్నం విరమించడం." },
+        { q: "16. Homophone for 'Sea' (ocean):", options: ["See", "Say", "She", "Saw"], correct: 0, exp: "Sea and See sound identical. | Sea (సముద్రం), See (చూడటం)." },
+        { q: "17. Synonym of 'Enormous' is:", options: ["Tiny", "Huge", "Weak", "Average"], correct: 1, exp: "Enormous means very large in size or quantity. | Enormous అంటే భారీ లేదా చాలా పెద్ద." },
+        { q: "18. Antonym of 'Optimistic' is:", options: ["Positive", "Pessimistic", "Hopeful", "Cheerful"], correct: 1, exp: "Optimistic is hopeful; Pessimistic is seeing the negative side. | ఆశావాది కి వ్యతిరేకం నిరాశావాది." },
+        { q: "19. Phrasal verb: 'I am ____ my lost keys.'", options: ["looking after", "looking for", "looking into", "looking at"], correct: 1, exp: "'Looking for' means searching for something. | Looking for అంటే వెతకడం." },
+        { q: "20. Homophone for 'Main' (principal):", options: ["Mane", "Man", "Mean", "Moon"], correct: 0, exp: "Main and Mane (horse's hair) sound same. | Main (ముఖ్యమైన) మరియు Mane ఒకేలా పలుకుతాము." },
+        { q: "21. Synonym of 'Grateful' is:", options: ["Angry", "Thankful", "Cruel", "Proud"], correct: 1, exp: "Being grateful means feeling or showing thanks. | Grateful అంటే కృతజ్ఞత కలిగి ఉండటం." },
+        { q: "22. Antonym of 'Voluntary' is:", options: ["Optional", "Compulsory", "Free", "Willing"], correct: 1, exp: "Voluntary is by choice; Compulsory is mandatory. | Voluntary అంటే స్వచ్ఛందంగా, Compulsory అంటే నిర్బంధంగా." },
+        { q: "23. Phrasal verb: 'The plane ____ at 10 AM.'", options: ["took off", "took in", "took up", "took over"], correct: 0, exp: "'Took off' means to leave the ground and fly. | విమానం గాలిలోకి ఎగరడాన్ని Take off అంటారు." },
+        { q: "24. Homophone for 'Whole' (complete):", options: ["Hole", "Hall", "Hell", "Hill"], correct: 0, exp: "Whole and Hole (రంధ్రం) sound identical. | Whole మరియు Hole ఒకే శబ్దం ఉన్న పదాలు." },
+        { q: "25. Synonym of 'Abandon' is:", options: ["Keep", "Leave", "Hold", "Support"], correct: 1, exp: "Abandon means to leave someone or something permanently. | Abandon అంటే వదిలివేయడం." },
+        { q: "26. Antonym of 'Arrive' is:", options: ["Reach", "Depart", "Stay", "Come"], correct: 1, exp: "Arrive means to reach; Depart means to leave. | Arrive అంటే రావడం, Depart అంటే వెళ్ళిపోవడం." },
+        { q: "27. Phrasal verb: '____ the light before sleeping.'", options: ["switch on", "switch off", "switch up", "switch in"], correct: 1, exp: "'Switch off' means to turn off power. | Switch off అంటే ఆపివేయడం." },
+        { q: "28. Homophone for 'Weak' (not strong):", options: ["Week", "Woke", "Wake", "Walk"], correct: 0, exp: "Weak and Week (వారం) sound the same. | Weak మరియు Week ఒకేలా పలుకుతాము." },
+        { q: "29. Synonym of 'Innocent' is:", options: ["Guilty", "Blameless", "Clever", "Cunning"], correct: 1, exp: "Innocent means not guilty of a crime. | Innocent అంటే నిరపరాధి." },
+        { q: "30. Phrasal verb: 'The police are ____ the murder case.'", options: ["looking into", "looking at", "looking for", "looking up"], correct: 0, exp: "'Looking into' means to investigate. | Looking into అంటే దర్యాప్తు చేయడం." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Meaning / వివరణ:</strong> ${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
